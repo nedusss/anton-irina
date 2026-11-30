@@ -1,0 +1,31 @@
+/* Mobile opening transition: render outside Tilda’s scaled artboard. */
+@media (max-width: 639px) {
+  .img-bottom.animation-start { visibility: hidden !important; }
+  .cover-opening-image {
+    position: fixed !important;
+    z-index: 2147483000 !important;
+    left: var(--cover-start-left) !important;
+    top: var(--cover-start-top) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: var(--cover-start-width) !important;
+    height: var(--cover-start-height) !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    pointer-events: none !important;
+    will-change: left, top, width, height, opacity;
+    transition: left 1.6s ease-in-out, top 1.6s ease-in-out,
+      width 1.6s ease-in-out, height 1.6s ease-in-out, opacity .35s ease-in-out;
+  }
+  .cover-opening-image.cover-opening-image--open {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+  .cover-opening-image.cover-opening-image--fade { opacity: 0; }
+}
