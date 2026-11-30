@@ -1,33 +1,22 @@
 #rec1567724131 [data-elem-id="1728551608341"] { display: none !important; }
-/* Mobile opening transition: render outside Tilda’s scaled artboard. */
-@media (max-width: 639px) {
-  .img-bottom.animation-start { visibility: hidden !important; }
-  .cover-opening-image {
-    position: fixed !important;
-    z-index: 2147483000 !important;
-    left: 50% !important;
-    top: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    width: min(72vw, 360px) !important;
-    height: min(72dvh, 560px) !important;
-    margin: 0 !important;
-    border: 0 !important;
-    transform: translate(-50%, -50%) !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    pointer-events: none !important;
-    will-change: left, top, width, height, opacity;
-    transition: left 1.6s ease-in-out, top 1.6s ease-in-out,
-      width 1.6s ease-in-out, height 1.6s ease-in-out, opacity .35s ease-in-out;
-  }
-  .cover-opening-image.cover-opening-image--open {
-    left: 50% !important;
-    top: 50% !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-  }
-  .cover-opening-image.cover-opening-image--fade { opacity: 0; }
+
+.cover-opening-on-mobile .img-bottom.animation-start,
+.cover-opening-on-mobile .img-bottom.animation-start .tn-atom {
+  transition: none !important;
+}
+
+.cover-opening-on-mobile .img-bottom.animation-start { visibility: hidden !important; }
+
+.cover-opening-image {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rec1567724131 .animation-start,
+  #rec1567724131 .animation-start .tn-atom { transition: none !important; }
 }
