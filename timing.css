@@ -1,0 +1,113 @@
+#allrecords #rec1152279161 .timing-layout {
+  top: 1069px;
+  left: calc(50% - 220px);
+  width: 440px;
+  height: 536px;
+  text-align: left;
+}
+
+#allrecords #rec1152279161 .timing {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 10px 30px;
+  color: #2a2825;
+  font-family: Montserrat, Arial, sans-serif;
+}
+
+#allrecords #rec1152279161 .timing h2,
+#allrecords #rec1152279161 .timing h3 {
+  font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+#allrecords #rec1152279161 .timing h2 {
+  text-align: center;
+  font-size: 76px;
+  margin-bottom: 39px;
+}
+
+#allrecords #rec1152279161 .timing h3 {
+  font-size: 37px;
+  margin-bottom: 7px;
+}
+
+#allrecords #rec1152279161 .timing-list {
+  display: grid;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timing-list li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 84px;
+}
+
+.timing-list time {
+  display: grid;
+  place-items: center;
+  border-right: 1px solid #a49a90;
+}
+
+.timing-list time span {
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timing-list p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 639px) {
+  #allrecords #rec1152279161 .timing-layout {
+    top: 744px;
+    left: calc(50% - 160px);
+    width: 320px;
+    height: 394px;
+  }
+
+  #allrecords #rec1152279161 .timing {
+    padding: 7px 24px;
+  }
+
+  #allrecords #rec1152279161 .timing h2 {
+    font-size: 58px;
+    margin-bottom: 23px;
+  }
+
+  #allrecords #rec1152279161 .timing h3 {
+    font-size: 29px;
+    margin-bottom: 4px;
+  }
+
+  #allrecords #rec1152279161 .timing-list {
+    gap: 18px;
+  }
+
+  .timing-list li {
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 66px;
+  }
+
+  .timing-list time span {
+    font-size: 17px;
+  }
+
+  .timing-list p {
+    font-size: 13px;
+  }
+}
+
