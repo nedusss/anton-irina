@@ -4,14 +4,15 @@
   .cover-opening-image {
     position: fixed !important;
     z-index: 2147483000 !important;
-    left: var(--cover-start-left) !important;
-    top: var(--cover-start-top) !important;
+    left: 50% !important;
+    top: 50% !important;
     right: auto !important;
     bottom: auto !important;
-    width: var(--cover-start-width) !important;
-    height: var(--cover-start-height) !important;
+    width: min(72vw, 360px) !important;
+    height: min(72dvh, 560px) !important;
     margin: 0 !important;
     border: 0 !important;
+    transform: translate(-50%, -50%) !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -21,8 +22,8 @@
       width 1.6s ease-in-out, height 1.6s ease-in-out, opacity .35s ease-in-out;
   }
   .cover-opening-image.cover-opening-image--open {
-    left: 0 !important;
-    top: 0 !important;
+    left: 50% !important;
+    top: 50% !important;
     width: 100vw !important;
     height: 100vh !important;
     height: 100dvh !important;
