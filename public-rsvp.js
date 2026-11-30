@@ -2,10 +2,7 @@
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbxgQaoCWRcLu9SAxOIwEyT4uG1hZgpApRyGDQVrwwPTOFubValNPDt8J7NuxVSuyCkeuA/exec";
   const FORM_SELECTOR = "#form1152279161";
 
-  document.addEventListener("submit", async (event) => {
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement) || !form.matches(FORM_SELECTOR)) return;
-
+  const sendResponse = async (form, event) => {
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
@@ -52,6 +49,27 @@
         if ("value" in submitButton) submitButton.value = previousLabel;
         else submitButton.textContent = previousLabel;
       }
+    }
+  };
+
+  // Tilda's exported forms submit from a button click and may bypass the
+  // native submit event. Intercept the click first so its old form receiver
+  // cannot reject the GitHub Pages domain.
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('button[type="submit"], input[type="submit"], .t-submit');
+    const form = button?.closest("form");
+    if (form instanceof HTMLFormElement && form.matches(FORM_SELECTOR)) {
+      void sendResponse(form, event);
+    }
+  }, true);
+
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.matches(FORM_SELECTOR)) {
+      void sendResponse(form, event);
     }
   }, true);
 })();
